@@ -1,5 +1,5 @@
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
-
+ 
 SECTIONS = {
     "base":       "📌 Базовая часть",
     "trading":    "📈 Организация торговли",
@@ -9,27 +9,27 @@ SECTIONS = {
     "dealer":     "💼 Дилерская деятельность",
     "trust":      "🔄 Доверительное управление",
 }
-
+ 
 MODES = {
     "train":    "🎓 Тренировка (все вопросы)",
     "exam":     "⏱ Экзамен (40 вопросов, 45 мин)",
     "tickets":  "🎫 Билеты (по 20 вопросов)",
     "mistakes": "❌ Работа над ошибками",
 }
-
+ 
 OPTION_LABELS = ["А", "Б", "В", "Г"]
 TICKET_SIZE = 20
 PASS_PCT = 75
-
-
+ 
+ 
 def main_menu_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="📚 Выбрать раздел", callback_data="choose_section")],
         [InlineKeyboardButton(text="📊 Статистика",     callback_data="stats")],
         [InlineKeyboardButton(text="ℹ️ О боте",          callback_data="about")],
     ])
-
-
+ 
+ 
 def sections_kb() -> InlineKeyboardMarkup:
     buttons = [
         [InlineKeyboardButton(text=label, callback_data=f"section:{key}")]
@@ -37,8 +37,8 @@ def sections_kb() -> InlineKeyboardMarkup:
     ]
     buttons.append([InlineKeyboardButton(text="🔙 Назад", callback_data="main_menu")])
     return InlineKeyboardMarkup(inline_keyboard=buttons)
-
-
+ 
+ 
 def modes_kb(section: str) -> InlineKeyboardMarkup:
     buttons = [
         [InlineKeyboardButton(text=label, callback_data=f"mode:{section}:{key}")]
@@ -46,8 +46,8 @@ def modes_kb(section: str) -> InlineKeyboardMarkup:
     ]
     buttons.append([InlineKeyboardButton(text="🔙 Назад", callback_data="choose_section")])
     return InlineKeyboardMarkup(inline_keyboard=buttons)
-
-
+ 
+ 
 def tickets_kb(section: str, total_questions: int, ticket_stats: dict) -> InlineKeyboardMarkup:
     """Экран выбора билета с прогрессом."""
     import math
@@ -70,26 +70,27 @@ def tickets_kb(section: str, total_questions: int, ticket_stats: dict) -> Inline
         buttons.append(row)
     buttons.append([InlineKeyboardButton(text="🔙 Назад", callback_data=f"section:{section}")])
     return InlineKeyboardMarkup(inline_keyboard=buttons)
-
-
+ 
+ 
 def answer_kb(options: list[str], question_idx: int) -> InlineKeyboardMarkup:
-    buttons = [
-        [InlineKeyboardButton(
-            text=f"{OPTION_LABELS[i]}. {opt}",
+    # Варианты ответов отображаются в тексте сообщения — кнопки только с буквами
+    buttons = [[
+        InlineKeyboardButton(
+            text=OPTION_LABELS[i],
             callback_data=f"answer:{question_idx}:{i}"
-        )]
-        for i, opt in enumerate(options)
-    ]
+        )
+        for i in range(len(options))
+    ]]
     return InlineKeyboardMarkup(inline_keyboard=buttons)
-
-
+ 
+ 
 def next_question_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="➡️ Следующий вопрос", callback_data="next_question")],
         [InlineKeyboardButton(text="🏠 Главное меню",     callback_data="main_menu")],
     ])
-
-
+ 
+ 
 def finish_kb(show_repeat: bool = True) -> InlineKeyboardMarkup:
     rows = []
     if show_repeat:
@@ -97,8 +98,8 @@ def finish_kb(show_repeat: bool = True) -> InlineKeyboardMarkup:
     rows.append([InlineKeyboardButton(text="📚 Другой раздел",       callback_data="choose_section")])
     rows.append([InlineKeyboardButton(text="🏠 Главное меню",        callback_data="main_menu")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
-
-
+ 
+ 
 def ticket_finish_kb(section: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="🔄 Повторить билет",   callback_data="repeat_section")],
@@ -106,8 +107,8 @@ def ticket_finish_kb(section: str) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="📚 Другой раздел",     callback_data="choose_section")],
         [InlineKeyboardButton(text="🏠 Главное меню",      callback_data="main_menu")],
     ])
-
-
+ 
+ 
 def stats_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="🏠 Главное меню", callback_data="main_menu")],
