@@ -37,7 +37,7 @@ Telegram-бот для подготовки к квалификационном�
 git init
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/ВАШ_USERNAME/quiz-bot.git
+git remote add origin https://github.com/iambobsama/quiz-bot.git
 git push -u origin main
 ```
 
